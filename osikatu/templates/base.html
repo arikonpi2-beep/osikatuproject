@@ -52,7 +52,12 @@
                 <!-- ログイン中のメニュー -->
                 <li><a href="{% url 'osikatu:index' %}" >マイページ・活動記録一覧</a></li>
                 <li><a href="{% url 'osikatu:post' %}" >新規活動登録</a><li>
-                <li><a href="{% url 'accounts:logout' %}" >ログアウト</a><li>
+                <li>
+                    <form method="post" action="{% url 'accounts:logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">ログアウト</button>
+                    </form>
+                </li>
                 <li><a href="{% url 'osikatu:contact' %}" >お問い合わせ</a><li>
                 {% else %}
                 <!-- ログイン状態じゃない場合 -->
