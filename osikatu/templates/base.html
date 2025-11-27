@@ -1,0 +1,124 @@
+{% load static %}
+<!doctype html>
+<html lang="ja" data-bs-theme="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta
+      name="author"
+      content="Mark Otto, Jacob Thornton, and Bootstrap contributors"
+    />
+    <meta name="generator" content="Astro v5.13.2" />
+    <!-- ヘッダーのタイトルを個別設定する用 -->
+    <title>{% block title %}{% endblock %}</title>
+    {% comment %} Bootstrap core CSSを読み込むコードをBootstrapからコピぺ https://getbootstrap.com/docs/5.3/getting-started/introduction/{% endcomment %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-9ndCyUaIbzAi2FUVXJi0CjmCapSmO7SnpJef0486qhLnuZ2cdeRhO02iuK6FUUVM" crossorigin="anonymous">
+    <style>
+
+      .bd-placeholder-img {
+        font-size: 1.125rem;
+        text-anchor: middle;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        user-select: none;
+      }
+      @media (min-width: 768px) {
+        .bd-placeholder-img-lg {
+          font-size: 3.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    {% comment %} ページのヘッダー {% endcomment %}
+    <header data-bs-theme="dark">
+      {% comment %} ナビゲーションバーのヘッダー {% endcomment %}
+      <div class="collapse text-bg-dark" id="navbarHeader">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-8 col-md-7 py-4">
+              <!-- ヘッダーのタイトルと本文 -->
+              <h4 class="text-white">{% block header_title %}推し活の軌跡{% endblock %}</h4>
+              <p class="text-muted">
+                {% block header_comment %}推し活で集めたグッズなどを記録できます。{% endblock %}
+              </p>
+            </div>
+            <div class="col-sm-4 offset-md-1 py-4">
+              <ul class="list-unstyled">
+                <!-- ナビゲーションメニュー -->
+                {% if user.is_authenticated %}
+                <!-- ログイン中のメニュー -->
+                <li><a href="{% url 'osikatu:index' %}" >マイページ・活動記録一覧</a></li>
+                <li><a href="{% url 'osikatu:post' %}" >新規活動登録</a><li>
+                <li><a href="{% url 'accounts:logout' %}" >ログアウト</a><li>
+                <li><a href="{% url 'osikatu:contact' %}" >お問い合わせ</a><li>
+                {% else %}
+                <!-- ログイン状態じゃない場合 -->
+                <li><a href="{% url 'accounts:signup' %}">サインアップ</a></li>
+                <li><a href="{% url 'accounts:login' %}">ログイン</a></li>
+                {% comment %} お問い合わせ url 前回までの移植　ファイルコピペしたら変更{% endcomment %}
+                <li><a href="{% url 'osikatu:contact' %}" >お問い合わせ</a></li>
+                {% comment %} お問い合わせ url 前回までの移植　ファイルコピペしたら変更{% endcomment %}
+                {% endif %}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="navbar navbar-dark bg-dark shadow-sm">
+        <div class="container">
+          {% comment %} トップページへのリンク {% endcomment %}
+          <a href="{% url 'osikatu:index' %}" class="navbar-brand d-flex align-items-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              aria-hidden="true"
+              class="me-2"
+              viewBox="0 0 24 24">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle></svg>
+              {% comment %} リンクテキスト {% endcomment %}
+            <strong>{% block strong %}{% endblock %}</strong>
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarHeader"
+            aria-controls="navbarHeader"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    {% comment %} メインコンテンツ {% endcomment %}
+    <main>
+      {% block contents %}{% endblock %}
+    </main>
+
+    {% comment %} フッター {% endcomment %}
+    <footer class="text-body-secondary py-5">
+      <div class="container">
+        <p class="float-end mb-1"><a href="{% url 'osikatu:index' %}">Back to top</a></p>
+        {% comment %} フッターのテキストを任意のものに書き換え {% endcomment %}
+        <p class="mb-1">
+          ©2025 推し活の軌跡</p>
+      </div>
+    </footer>
+
+    {% comment %} BootstrapからJavaScriptを読み込むコードをコピペ　https://getbootstrap.com/docs/5.3/getting-started/introduction/ {% endcomment %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  </body>
+</html>

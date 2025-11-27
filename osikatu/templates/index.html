@@ -1,0 +1,16 @@
+<!--ベーステンプレートを適用 -->
+{% extends 'base.html' %}
+{% comment %} ヘッダー情報のページタイトルを設定する {% endcomment %}
+{%  block title %}推し活の軌跡-マイページ{% endblock %}
+{% block header_title%}推し活の軌跡{% endblock %}
+{% block header_comment %}今までの推し活の記録を閲覧できます。過去に思いを馳せましょう{% endblock %}
+{% block strong %}{{ request.user.get_username }}さんのマイページ{% endblock %}
+    {% block contents%}
+    {% comment %} タイトルテンプレートの読み込み {% endcomment %}
+    {% include "photos_title.html" %} 
+    {% comment %} 投稿一覧テンプレ―トの組み込み {% endcomment %}
+    {% include 'photos_list.html'%}
+    <!-- ページネーションの組み込み -->
+    {% include "pagination.html" %}
+    
+    {% endblock %}

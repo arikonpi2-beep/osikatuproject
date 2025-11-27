@@ -1,0 +1,26 @@
+
+      <section class="py-5 text-center container">
+        <div class="row py-lg-5">
+          <div class="col-lg-6 col-md-8 mx-auto">
+            {% comment %} タイトルと本文 {% endcomment %}
+            <h1 class="fw-light">過去の推し活一覧</h1>
+            <p class="lead text-body-secondary">
+              推しをお迎えした日のことを思い返しましょう。
+            </p>
+            <p>
+              {% comment %} ナビゲーションボタン {% endcomment %}
+              {% if  user.is_authenticated %}
+              <!-- ログイン中のボタン -->
+              <a href="{% url 'osikatu:post' %}"class="btn btn-primary my-2">登録する</a>
+              <a href="{% url 'accounts:logout' %}" class="btn btn-secondary my-2">ログアウト</a>
+              {% else %}
+              <!-- ログイン状態ではない場合のボタン -->
+              <a href="{% url 'accounts:signup' %}" class="btn btn-primary my-2">新規登録</a>
+              <a href="{% url 'accounts:login' %}" class="btn btn-secondary my-2">登録済みの方はログイン</a>
+              {% endif %}
+            </p>
+          </div>
+        </div>
+      </section>
+{% comment %} 以下全削除 {% endcomment %}
+

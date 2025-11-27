@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Post edit{% endblock %}
+    {% block contents %}
+    <br>
+    <div class="container">
+        <div class="row">
+            <div class="col offset-3">
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn btn-primary my-4" type="submit">更新</button>
+                    <a href="{% url "osikatu:index" %}" class="btn btn-secondary my-2" >キャンセル</a>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
